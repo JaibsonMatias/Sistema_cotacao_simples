@@ -1,0 +1,6 @@
+
+# Artefatos Python e cobertura
+__pycache__/
+*.py[cod]
+.coverage
+coverage.xml
