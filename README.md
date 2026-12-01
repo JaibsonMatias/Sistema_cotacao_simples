@@ -1,4 +1,4 @@
-# Sistema de cotação simples
+# Sistema de Cotação de Moedas em Python
 
 Aplicação desktop que consulta a cotação de uma moeda em relação ao real brasileiro usando uma API externa.
 
