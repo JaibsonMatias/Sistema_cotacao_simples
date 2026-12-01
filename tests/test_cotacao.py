@@ -12,7 +12,9 @@ class TestCotacao(unittest.TestCase):
         get.return_value = response
 
         self.assertEqual(pegar_cotacao("USD"), "5.10")
-        get.assert_called_once_with("https://economia.awesomeapi.com.br/last/USD-BRL")
+        get.assert_called_once_with(
+            "https://economia.awesomeapi.com.br/last/USD-BRL", timeout=10
+        )
 
     @patch("requests.get", side_effect=Exception("falha de rede"))
     def test_retorna_mensagem_para_falha(self, get):
