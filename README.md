@@ -1,4 +1,5 @@
 # Sistema de Cotação de Moedas em Python
+[![Quality](https://github.com/JaibsonMatias/Sistema_cotacao_simples/actions/workflows/quality.yml/badge.svg)](https://github.com/JaibsonMatias/Sistema_cotacao_simples/actions/workflows/quality.yml)
 
 Aplicação desktop que consulta a cotação de uma moeda em relação ao real brasileiro usando uma API externa.
 
