@@ -47,3 +47,7 @@ Digite o código da moeda, como `USD`, para consultar a cotação em reais.
 - validar o código antes da consulta;
 - exibir data e horário da cotação;
 - criar arquivo `requirements.txt` para reproduzir o ambiente.
+
+## Contribuição
+
+Consulte [`CONTRIBUTING.md`](CONTRIBUTING.md) para o padrão de commits e orientações de contribuição.
