@@ -33,8 +33,9 @@ jobs:
             echo "Compilation exceeded 60 seconds: ${elapsed}s"
             exit 1
           fi
-          python - <<'PY'
+          ELAPSED="$elapsed" python - <<'PY'
           import json
+          import os
           from pathlib import Path
           files = [p for p in Path(".").rglob("*.py")
                    if not any(part in {".git", ".venv", "__pycache__", "site-packages"} for part in p.parts)]
@@ -42,7 +43,7 @@ jobs:
           report = {
               "python_files": len(files),
               "source_bytes": total,
-              "compile_seconds": int(${elapsed}),
+              "compile_seconds": int(os.environ["ELAPSED"]),
               "budgets": {"compile_seconds_max": 60, "source_mib_max": 10},
           }
           Path("performance-report.json").write_text(json.dumps(report, indent=2) + "\n")
