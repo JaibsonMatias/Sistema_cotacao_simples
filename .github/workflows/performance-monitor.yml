@@ -1,0 +1,59 @@
+name: Performance Monitor
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  python-performance:
+    name: Python compile and source budget
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Measure Python compilation
+        shell: bash
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          python -m compileall -q .
+          elapsed=$(( $(date +%s) - start ))
+          if (( elapsed > 60 )); then
+            echo "Compilation exceeded 60 seconds: ${elapsed}s"
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          files = [p for p in Path(".").rglob("*.py")
+                   if not any(part in {".git", ".venv", "__pycache__", "site-packages"} for part in p.parts)]
+          total = sum(p.stat().st_size for p in files)
+          report = {
+              "python_files": len(files),
+              "source_bytes": total,
+              "compile_seconds": int(${elapsed}),
+              "budgets": {"compile_seconds_max": 60, "source_mib_max": 10},
+          }
+          Path("performance-report.json").write_text(json.dumps(report, indent=2) + "\n")
+          print(json.dumps(report, indent=2))
+          if total > 10 * 1024 * 1024:
+              raise SystemExit("Python source size budget exceeded")
+          PY
+      - name: Upload performance report
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-performance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: performance-report.json
+          if-no-files-found: error
+          retention-days: 30
