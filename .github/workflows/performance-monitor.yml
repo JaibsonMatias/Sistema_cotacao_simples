@@ -52,7 +52,7 @@ jobs:
               raise SystemExit("Python source size budget exceeded")
           PY
       - name: Upload performance report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: python-performance-${{ github.run_id }}-${{ github.run_attempt }}
           path: performance-report.json
